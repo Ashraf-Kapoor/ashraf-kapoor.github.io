@@ -1,4 +1,4 @@
-# Mehra & Associates — Law Firm Website
+# Kapoor & Co. — Law Firm Website
 
 A responsive, single-page website for a firm of advocates and associates. Plain HTML, CSS and JavaScript — no build step.
 
