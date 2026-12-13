@@ -58,9 +58,11 @@
     items.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // --- Contact form validation ---
-  // No backend is wired up. To receive enquiries, set the form's action to a
-  // service such as Formspree / Web3Forms, or connect it to your own API.
+  // --- Contact form -> WhatsApp ---
+  // Set your WhatsApp number here: country code + number, digits only (no +, spaces or dashes).
+  // Example for an Indian number 98765 43210 -> '919876543210'
+  var WHATSAPP_NUMBER = '919773929779';
+
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
   form.addEventListener('submit', function (e) {
@@ -76,8 +78,28 @@
       status.className = 'form__status err';
       return;
     }
-    status.textContent = 'Thank you. Our team will contact you within one working day.';
+    var d = form.elements;
+    var text =
+      '*New enquiry from website*\n\n' +
+      '*Name:* ' + d.name.value.trim() + '\n' +
+      '*Phone:* ' + d.phone.value.trim() + '\n' +
+      '*Email:* ' + d.email.value.trim() + '\n' +
+      '*Practice area:* ' + d.area.value + '\n\n' +
+      '*Message:*\n' + d.message.value.trim();
+
+    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+
+    status.textContent = 'Opening WhatsApp… please tap Send in WhatsApp to submit your enquiry.';
     status.className = 'form__status ok';
+
+    // Phones: same tab so the WhatsApp app opens. Desktop: new tab (WhatsApp Web).
+    var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = url;
+    } else {
+      var w = window.open(url, '_blank', 'noopener');
+      if (!w) window.location.href = url;
+    }
     form.reset();
   });
 
