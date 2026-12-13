@@ -61,7 +61,7 @@
   // --- Contact form -> WhatsApp ---
   // Set your WhatsApp number here: country code + number, digits only (no +, spaces or dashes).
   // Example for an Indian number 98765 43210 -> '919876543210'
-  var WHATSAPP_NUMBER = '919773929779';
+  var WHATSAPP_NUMBER = '919892443771';
 
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
